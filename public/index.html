@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Syntax Engine Technologies | Powering Innovation</title>
+    <!-- Static Tailwind CSS Stylesheet (Gumagana kahit naka-block ang JS sa Drive Preview) -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <!-- Tailwind Play CDN for v3 Colors (slate-950, emerald, amber, etc.) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        /* Fallback Dark Theme Variables kapag naka-block ang Tailwind v3 script sa Google Drive */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #020617; /* slate-950 */
+            color: #f1f5f9; /* slate-100 */
+        }
+        .bg-slate-950 { background-color: #020617 !important; }
+        .bg-slate-900 { background-color: #0f172a !important; }
+        .bg-slate-800 { background-color: #1e293b !important; }
+        .border-slate-800 { border-color: #1e293b !important; }
+        .border-slate-700 { border-color: #334155 !important; }
+        .text-slate-100 { color: #f1f5f9 !important; }
+        .text-slate-200 { color: #e2e8f0 !important; }
+        .text-slate-300 { color: #cbd5e1 !important; }
+        .text-slate-400 { color: #94a3b8 !important; }
+        .text-slate-500 { color: #64748b !important; }
+        .text-emerald-400 { color: #34d399 !important; }
+        .bg-emerald-600 { background-color: #059669 !important; }
+        .text-amber-400 { color: #fbbf24 !important; }
+
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printable-report, #printable-report * {
+                visibility: visible;
+            }
+            #printable-report {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                color: #000 !important;
+                background: #fff !important;
+            }
+            #printable-report table {
+                color: #000 !important;
+            }
+            #printable-report th {
+                color: #333 !important;
+                background-color: #f1f5f9 !important;
+            }
+            #printable-report td {
+                color: #1e293b !important;
+                border-bottom: 1px solid #e2e8f0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans flex flex-col min-h-screen selection:bg-blue-600 selection:text-white">
+
+    <!-- NAVIGATION HEADER -->
+    <header class="bg-slate-900 border-b border-slate-800 text-white sticky top-0 z-40 shadow-xl no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
+            <a href="#home" class="flex items-center space-x-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-cyan-400 flex items-center justify-center text-white shadow-lg">
+                    <i class="fa-solid fa-gears text-xl"></i>
+                </div>
+                <div>
+                    <span class="font-extrabold text-lg tracking-wide block leading-none text-white">SYNTAX ENGINE</span>
+                    <span class="text-xs text-blue-400 font-semibold tracking-widest uppercase">Technologies</span>
+                </div>
+            </a>
+            
+            <nav class="hidden md:flex space-x-8 text-sm font-medium text-slate-300">
+                <a href="#home" class="hover:text-blue-400 transition-colors">Home</a>
+                <a href="#about" class="hover:text-blue-400 transition-colors">About Us</a>
+                <a href="#services" class="hover:text-blue-400 transition-colors">Services</a>
+                <a href="#system-demo" class="hover:text-blue-400 transition-colors">System App</a>
+                <a href="#contact" class="hover:text-blue-400 transition-colors">Contact Us</a>
+            </nav>
+
+            <div class="flex items-center space-x-3">
+                <a href="#system-demo" class="bg-blue-600 hover:bg-blue-500 text-white text-xs md:text-sm px-4 py-2 rounded-lg font-semibold shadow-lg transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-laptop-code"></i> Launch Dashboard
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-grow">
+
+        <!-- 1. HOME / HERO SECTION -->
+        <section id="home" class="relative overflow-hidden pt-12 pb-24 px-4 sm:px-6 lg:px-8 bg-slate-950">
+            <div class="max-w-7xl mx-auto relative z-10 flex flex-col md:flex-row items-center justify-between gap-12 pt-6">
+                <div class="md:w-1/2 space-y-6 text-center md:text-left">
+                    <div class="inline-flex items-center gap-2 bg-blue-900 bg-opacity-30 border border-blue-500 text-blue-400 text-xs font-semibold px-3.5 py-1.5 rounded-full">
+                        <i class="fa-solid fa-bolt text-blue-400"></i>
+                        <span>Company Motto: “Powering Innovation.”</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight text-white">
+                        Digital Engine Maintenance Management
+                    </h1>
+                    <p class="text-slate-400 text-base sm:text-lg leading-relaxed max-w-2xl">
+                        Syntax Engine Technologies provides modern software solutions for organizing engine specifications, service history, repair records, and scheduled maintenance for automotive enterprises.
+                    </p>
+                    <div class="flex flex-wrap items-center justify-center md:justify-start gap-4 pt-2">
+                        <a href="#system-demo" class="bg-blue-600 hover:bg-blue-500 text-white font-semibold px-6 py-3 rounded-xl shadow-lg transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-server"></i> Open SRS Dashboard
+                        </a>
+                        <a href="#services" class="bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 font-semibold px-6 py-3 rounded-xl transition-all">
+                            Our Services
+                        </a>
+                    </div>
+                </div>
+
+                <div class="md:w-1/2 flex justify-center w-full">
+                    <div class="relative w-full max-w-lg">
+                        <div class="relative bg-slate-900 border border-slate-800 p-8 rounded-2xl shadow-2xl space-y-6">
+                            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                                    <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                                    <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                                </div>
+                                <span class="text-xs font-mono text-slate-400">System Status: Active</span>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between p-3.5 bg-slate-950 rounded-xl border border-slate-800">
+                                    <div class="flex items-center gap-3">
+                                        <div class="p-2 bg-blue-900 bg-opacity-30 text-blue-400 rounded-lg"><i class="fa-solid fa-database"></i></div>
+                                        <div>
+                                            <div class="text-sm font-semibold text-white">Database Engine</div>
+                                            <div class="text-xs text-slate-400">Firebase Realtime Sync</div>
+                                        </div>
+                                    </div>
+                                    <span id="db-status-badge" class="px-2.5 py-1 text-xs font-medium rounded-md bg-yellow-900 bg-opacity-30 text-amber-400 border border-yellow-700">
+                                        Connecting...
+                                    </span>
+                                </div>
+                                <div class="flex items-center justify-between p-3.5 bg-slate-950 rounded-xl border border-slate-800">
+                                    <div class="flex items-center gap-3">
+                                        <div class="p-2 bg-green-900 bg-opacity-30 text-emerald-400 rounded-lg"><i class="fa-solid fa-shield-halved"></i></div>
+                                        <div>
+                                            <div class="text-sm font-semibold text-white">Role Management</div>
+                                            <div class="text-xs text-slate-400">Admin & Staff Access Controls</div>
+                                        </div>
+                                    </div>
+                                    <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-green-900 bg-opacity-30 text-emerald-400 border border-green-700">
+                                        Enabled
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ABOUT US SECTION -->
+        <section id="about" class="py-20 bg-slate-900 border-t border-b border-slate-800 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                    <span class="text-xs font-bold text-blue-400 uppercase tracking-widest">About Syntax Engine Tech</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Reliable Engine Record Solutions</h2>
+                    <p class="text-slate-400 text-sm sm:text-base">We empower automotive workshops and maintenance centers through accurate digital tracking tools.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Vision -->
+                    <div class="p-8 rounded-2xl bg-slate-950 border border-slate-800 transition-all flex gap-6">
+                        <div class="w-14 h-14 bg-blue-900 bg-opacity-30 border border-blue-700 text-blue-400 rounded-2xl flex items-center justify-center flex-shrink-0 text-2xl">
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+                        <div class="space-y-2">
+                            <h3 class="text-xl font-bold text-white">Our Vision</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                To become a trusted technology company that provides reliable and efficient engine maintenance solutions for the global automotive industry.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Mission -->
+                    <div class="p-8 rounded-2xl bg-slate-950 border border-slate-800 transition-all flex gap-6">
+                        <div class="w-14 h-14 bg-blue-900 bg-opacity-30 border border-blue-700 text-blue-400 rounded-2xl flex items-center justify-center flex-shrink-0 text-2xl">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                        <div class="space-y-2">
+                            <h3 class="text-xl font-bold text-white">Our Mission</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                To help automotive businesses maintain accurate engine records and improve maintenance management through continuous software innovation.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SERVICES SECTION -->
+        <section id="services" class="py-20 bg-slate-950 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                    <span class="text-xs font-bold text-blue-400 uppercase tracking-widest">Core Capabilities</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Our Specialized Services</h2>
+                    <p class="text-slate-400 text-sm sm:text-base">Comprehensive digital solutions built specifically for modern engine servicing needs.</p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 transition-all">
+                        <div class="w-12 h-12 bg-blue-900 bg-opacity-30 text-blue-400 rounded-xl flex items-center justify-center text-xl mb-5">
+                            <i class="fa-solid fa-folder-open"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2 text-white">1. Record Management</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">Centralized engine specification cataloging, owner profiles, and status organization.</p>
+                    </div>
+
+                    <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 transition-all">
+                        <div class="w-12 h-12 bg-green-900 bg-opacity-30 text-emerald-400 rounded-xl flex items-center justify-center text-xl mb-5">
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2 text-white">2. Repair Tracking</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">Complete timeline logs of component repairs, part replacements, and technician notes.</p>
+                    </div>
+
+                    <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 transition-all">
+                        <div class="w-12 h-12 bg-yellow-900 bg-opacity-30 text-amber-400 rounded-xl flex items-center justify-center text-xl mb-5">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2 text-white">3. Schedule Monitoring</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">Preventative maintenance tracking to eliminate unscheduled engine downtime.</p>
+                    </div>
+
+                    <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 transition-all">
+                        <div class="w-12 h-12 bg-indigo-900 bg-opacity-30 text-indigo-400 rounded-xl flex items-center justify-center text-xl mb-5">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2 text-white">4. Software Development</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">Custom software tailored to complex automotive and fleet management workflows.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. SYSTEM DEMO (SRS 2.0 INTERACTIVE DASHBOARD) -->
+        <section id="system-demo" class="py-20 bg-slate-900 border-t border-slate-800 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                
+                <!-- System Header Bar -->
+                <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-10 border-b border-slate-800 pb-6 gap-6">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-xs font-bold text-blue-400 tracking-wider uppercase">SRS 2.0 Web Application</span>
+                            <span id="connection-indicator" class="text-xs px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700">Connecting...</span>
+                        </div>
+                        <h2 class="text-3xl font-extrabold text-white">Engine Maintenance Record System</h2>
+                    </div>
+
+                    <!-- Role Switcher & Auth State -->
+                    <div class="flex flex-wrap items-center gap-3 bg-slate-950 p-2.5 rounded-xl border border-slate-800 w-full lg:w-auto">
+                        <span class="text-xs font-medium text-slate-400 pl-2"><i class="fa-solid fa-user-shield text-blue-400 mr-1"></i> Role:</span>
+                        <select id="role-selector" class="bg-slate-900 text-xs sm:text-sm font-semibold text-blue-400 border border-slate-700 rounded-lg px-3 py-1.5 focus:outline-none">
+                            <option value="Admin">Admin (Full Control)</option>
+                            <option value="Staff">Staff (View / Log Service)</option>
+                        </select>
+                        <button onclick="handleLogout()" class="text-xs bg-red-900 bg-opacity-30 hover:bg-red-600 text-red-300 hover:text-white border border-red-700 px-3 py-1.5 rounded-lg transition-all ml-auto">
+                            Logout
+                        </button>
+                    </div>
+                </div>
+
+                <!-- SYSTEM CONTROLS -->
+                <div class="grid md:grid-cols-12 gap-4 mb-8">
+                    <div class="md:col-span-8 flex flex-col sm:flex-row gap-3">
+                        <div class="relative flex-grow">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-500 text-sm"></i>
+                            <input type="text" id="search-input" placeholder="Search Serial Number, Engine Model, or Owner..." class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none">
+                        </div>
+                        <select id="status-filter" class="bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none">
+                            <option value="All">All Statuses</option>
+                            <option value="Good">Good</option>
+                            <option value="Needs Maintenance">Needs Maintenance</option>
+                            <option value="Under Repair">Under Repair</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-4 flex gap-3">
+                        <button id="add-engine-btn" onclick="openEngineModal()" class="flex-1 bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold py-2.5 px-4 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-plus"></i> Add Engine
+                        </button>
+                        <button onclick="window.print()" class="bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white text-sm font-semibold py-2.5 px-4 rounded-xl transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-print"></i> Report
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PRINTABLE & LIVE DASHBOARD AREA -->
+                <div id="printable-report" class="space-y-8">
+                    
+                    <!-- ENGINE RECORDS TABLE -->
+                    <div class="bg-slate-950 rounded-2xl border border-slate-800 overflow-hidden shadow-2xl">
+                        <div class="px-6 py-4 bg-slate-900 border-b border-slate-800 flex justify-between items-center">
+                            <h3 class="font-bold text-slate-200 flex items-center gap-2">
+                                <i class="fa-solid fa-car-side text-blue-400"></i> Registered Engines (`/engines`)
+                            </h3>
+                            <span id="record-count" class="text-xs bg-slate-800 text-blue-300 font-mono px-3 py-1 rounded-full border border-slate-700">0 Items</span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-sm text-slate-300">
+                                <thead class="bg-slate-900 text-slate-400 uppercase text-xs font-semibold">
+                                    <tr>
+                                        <th class="py-3.5 px-4">Serial Number</th>
+                                        <th class="py-3.5 px-4">Engine Model</th>
+                                        <th class="py-3.5 px-4">Owner / Client</th>
+                                        <th class="py-3.5 px-4">Condition</th>
+                                        <th class="py-3.5 px-4">Next Service</th>
+                                        <th class="py-3.5 px-4 text-right no-print">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="engine-table-body" class="divide-y divide-slate-800">
+                                    <tr><td colspan="6" class="text-center py-8 text-slate-500">Connecting to Realtime Database... (Note: Open in a web browser or live host to run scripts)</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- MAINTENANCE RECORDS TABLE -->
+                    <div class="bg-slate-950 rounded-2xl border border-slate-800 overflow-hidden shadow-2xl">
+                        <div class="px-6 py-4 bg-slate-900 border-b border-slate-800 flex justify-between items-center">
+                            <h3 class="font-bold text-slate-200 flex items-center gap-2">
+                                <i class="fa-solid fa-clipboard-check text-emerald-400"></i> Maintenance History (`/maintenance_records`)
+                            </h3>
+                            <span class="text-xs text-slate-400 font-mono">SRS 2.4 Maintenance Logs</span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-sm text-slate-300">
+                                <thead class="bg-slate-900 text-slate-400 uppercase text-xs font-semibold">
+                                    <tr>
+                                        <th class="py-3.5 px-4">Date</th>
+                                        <th class="py-3.5 px-4">Engine Serial</th>
+                                        <th class="py-3.5 px-4">Service Type</th>
+                                        <th class="py-3.5 px-4">Repair Details / Description</th>
+                                        <th class="py-3.5 px-4">Logged By</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="maintenance-table-body" class="divide-y divide-slate-800">
+                                    <tr><td colspan="5" class="text-center py-8 text-slate-500">Fetching service history...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 5. CONTACT US SECTION -->
+        <section id="contact" class="py-20 bg-slate-950 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                    <span class="text-xs font-bold text-blue-400 uppercase tracking-widest">Get In Touch</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Contact Syntax Engine Technologies</h2>
+                    <p class="text-slate-400 text-sm sm:text-base">We are here to assist with your engine management software inquiries.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-10">
+                    <div class="space-y-6 bg-slate-900 p-8 rounded-2xl border border-slate-800">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-blue-900 bg-opacity-30 text-blue-400 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-base">Office Address</h4>
+                                <p class="text-slate-400 text-sm mt-1">Syntax Engine Tech Hub, Innovation Way, Technology Park</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-blue-900 bg-opacity-30 text-blue-400 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-base">Email Us</h4>
+                                <p class="text-slate-400 text-sm mt-1">support@syntaxengine.tech / info@syntaxengine.tech</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-blue-900 bg-opacity-30 text-blue-400 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-base">Call Us</h4>
+                                <p class="text-slate-400 text-sm mt-1">+1 (800) 555-SYNTAX / +1 (800) 555-3644</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4 bg-slate-900 p-8 rounded-2xl border border-slate-800">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Full Name</label>
+                            <input type="text" id="contact-name" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none" placeholder="John Doe">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Email Address</label>
+                            <input type="email" id="contact-email" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none" placeholder="john@example.com">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Message</label>
+                            <textarea id="contact-message" rows="3" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none" placeholder="How can we help your automotive business?"></textarea>
+                        </div>
+                        <button type="submit" id="contact-submit-btn" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-semibold py-3 rounded-xl text-sm shadow-lg transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 border-t border-slate-800 text-slate-500 text-sm py-8 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center space-x-3">
+                <i class="fa-solid fa-gears text-blue-500 text-lg"></i>
+                <div>
+                    <span class="font-bold text-slate-200">Syntax Engine Technologies</span>
+                    <span class="text-xs block text-slate-500">“Powering Innovation.”</span>
+                </div>
+            </div>
+            <div class="text-xs text-slate-500">
+                &copy; 2026 Syntax Engine Technologies. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL 1: ADD / EDIT ENGINE -->
+    <div id="engine-modal" class="fixed inset-0 bg-slate-950 bg-opacity-80 hidden items-center justify-center z-50 p-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 w-full max-w-md text-white shadow-2xl">
+            <h3 id="engine-modal-title" class="text-lg font-bold mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-wrench text-blue-400"></i> Add Engine Record
+            </h3>
+            <form id="engine-form" class="space-y-4">
+                <input type="hidden" id="engine-id">
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">Serial Number</label>
+                    <input type="text" id="modal-serial" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none" placeholder="e.g. ENG-2026-99">
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">Engine Model</label>
+                    <input type="text" id="modal-model" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none" placeholder="e.g. V8 Turbo 4.2L">
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">Owner / Client</label>
+                    <input type="text" id="modal-owner" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none" placeholder="e.g. Apex Express">
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">Condition Status</label>
+                    <select id="modal-status" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none">
+                        <option value="Good">Good</option>
+                        <option value="Needs Maintenance">Needs Maintenance</option>
+                        <option value="Under Repair">Under Repair</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">Next Maintenance Schedule</label>
+                    <input type="date" id="modal-date" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none">
+                </div>
+                <div class="flex justify-end gap-3 pt-2">
+                    <button type="button" onclick="closeEngineModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-xs font-semibold rounded-xl text-slate-300">Cancel</button>
+                    <button type="submit" class="px-5 py-2 bg-blue-600 hover:bg-blue-500 text-xs font-semibold rounded-xl text-white shadow-lg">Save Engine</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: ADD MAINTENANCE LOG -->
+    <div id="maintenance-modal" class="fixed inset-0 bg-slate-950 bg-opacity-80 hidden items-center justify-center z-50 p-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 w-full max-w-md text-white shadow-2xl">
+            <h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-notes-medical text-emerald-400"></i> Record Service Log
+            </h3>
+            <form id="maintenance-form" class="space-y-4">
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">Target Engine Serial</label>
+                    <input type="text" id="m-serial" readonly class="w-full bg-slate-950 border border-slate-800 text-slate-400 rounded-xl px-3.5 py-2 text-sm focus:outline-none cursor-not-allowed">
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">Service Type</label>
+                    <select id="m-type" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none">
+                        <option value="Oil Change">Oil Change</option>
+                        <option value="Routine Inspection">Routine Inspection</option>
+                        <option value="Major Repair">Major Repair</option>
+                        <option value="Filter Replacement">Filter Replacement</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">Repair Details & Notes</label>
+                    <textarea id="m-details" required rows="3" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none" placeholder="Describe repair or maintenance work done..."></textarea>
+                </div>
+                <div class="flex justify-end gap-3 pt-2">
+                    <button type="button" onclick="closeMaintenanceModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-xs font-semibold rounded-xl text-slate-300">Cancel</button>
+                    <button type="submit" class="px-5 py-2 bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold rounded-xl text-white shadow-lg">Record Log</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- FIREBASE REALTIME DATABASE MODULE SCRIPT -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getDatabase, ref, set, push, onValue, remove } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+        // SIGURADUHING TUGMA ANG CONFIG AT DATABASE URL SA IISANG FIREBASE PROJECT
+        const firebaseConfig = {
+            apiKey: "AIzaSyDHq4gKg1r4dbb0oz7TcxHsDkRrGSQC--M",
+            authDomain: "company-61a80.firebaseapp.com",
+            projectId: "company-61a80",
+            storageBucket: "company-61a80.firebasestorage.app",
+            messagingSenderId: "172773513111",
+            appId: "1:172773513111:web:234ffc8f92a1324698d6d2",
+            measurementId: "G-0BQPXJQL97",
+            databaseURL: "https://syntax-engine-technologi-b7985-default-rtdb.asia-southeast1.firebasedatabase.app"
+        };
+
+        let app, db;
+        let isFirebaseActive = false;
+
+        const defaultEngines = {
+            "demo-1": { serial: "ENG-2026-001", model: "V8 Turbo Diesel 4.0L", owner: "Metro Logistics Inc.", status: "Good", nextService: "2026-11-15" },
+            "demo-2": { serial: "ENG-2026-002", model: "2.0L EcoBoost Inline-4", owner: "Apex Express Delivery", status: "Needs Maintenance", nextService: "2026-10-25" },
+            "demo-3": { serial: "ENG-2026-003", model: "V6 Twin-Turbo 3.5L", owner: "City Transit Corp.", status: "Under Repair", nextService: "2026-10-30" }
+        };
+
+        const defaultMaintenance = {
+            "m-1": { date: "2026-10-01", serial: "ENG-2026-001", type: "Oil Change", details: "Replaced engine oil and filters.", loggedBy: "Staff" },
+            "m-2": { date: "2026-09-18", serial: "ENG-2026-002", type: "Routine Inspection", details: "Checked coolant and belts.", loggedBy: "Admin" }
+        };
+
+        let localEngines = JSON.parse(localStorage.getItem('syntax_engines')) || defaultEngines;
+        let localMaintenance = JSON.parse(localStorage.getItem('syntax_maintenance')) || defaultMaintenance;
+
+        let currentUserRole = "Admin";
+        let enginesData = {};
+        let maintenanceData = {};
+
+        try {
+            app = initializeApp(firebaseConfig);
+            db = getDatabase(app);
+
+            const enginesRef = ref(db, 'engines');
+            const maintenanceRef = ref(db, 'maintenance_records');
+
+            onValue(enginesRef, (snapshot) => {
+                isFirebaseActive = true;
+                updateConnectionStatus(true);
+                enginesData = snapshot.val() || {};
+                renderApp();
+            }, (error) => {
+                console.warn("Firebase Realtime DB read error. Using fallback store:", error);
+                useLocalFallback();
+            });
+
+            onValue(maintenanceRef, (snapshot) => {
+                maintenanceData = snapshot.val() || {};
+                renderApp();
+            });
+
+        } catch (err) {
+            console.warn("Firebase initialization failed. Falling back to local state:", err);
+            useLocalFallback();
+        }
+
+        function useLocalFallback() {
+            isFirebaseActive = false;
+            updateConnectionStatus(false);
+            enginesData = localEngines;
+            maintenanceData = localMaintenance;
+            renderApp();
+        }
+
+        function updateConnectionStatus(online) {
+            const badge = document.getElementById("db-status-badge");
+            const indicator = document.getElementById("connection-indicator");
+            if (online) {
+                badge.className = "px-2.5 py-1 text-xs font-medium rounded-md bg-green-900 bg-opacity-30 text-emerald-400 border border-green-700";
+                badge.innerHTML = '<i class="fa-solid fa-wifi mr-1"></i> Firebase Realtime';
+                indicator.className = "text-xs px-2 py-0.5 rounded-full bg-green-900 bg-opacity-30 text-emerald-400 border border-green-700";
+                indicator.textContent = "Firebase Sync Active";
+            } else {
+                badge.className = "px-2.5 py-1 text-xs font-medium rounded-md bg-yellow-900 bg-opacity-30 text-amber-400 border border-yellow-700";
+                badge.innerHTML = '<i class="fa-solid fa-database mr-1"></i> Local Mode';
+                indicator.className = "text-xs px-2 py-0.5 rounded-full bg-yellow-900 bg-opacity-30 text-amber-400 border border-yellow-700";
+                indicator.textContent = "Local Fallback Store";
+            }
+        }
+
+        document.getElementById("role-selector").addEventListener("change", (e) => {
+            currentUserRole = e.target.value;
+            renderApp();
+        });
+
+        document.getElementById("search-input").addEventListener("input", renderApp);
+        document.getElementById("status-filter").addEventListener("change", renderApp);
+
+        function renderApp() {
+            const addBtn = document.getElementById("add-engine-btn");
+            addBtn.style.display = (currentUserRole === "Admin") ? "inline-flex" : "none";
+
+            const searchVal = document.getElementById("search-input").value.toLowerCase();
+            const statusVal = document.getElementById("status-filter").value;
+
+            const engineTbody = document.getElementById("engine-table-body");
+            engineTbody.innerHTML = "";
+
+            const engineKeys = Object.keys(enginesData);
+            let count = 0;
+
+            engineKeys.forEach((key) => {
+                const engine = enginesData[key];
+                const matchesSearch = (engine.serial || "").toLowerCase().includes(searchVal) ||
+                                      (engine.model || "").toLowerCase().includes(searchVal) ||
+                                      (engine.owner || "").toLowerCase().includes(searchVal);
+                const matchesStatus = statusVal === "All" || engine.status === statusVal;
+
+                if (matchesSearch && matchesStatus) {
+                    count++;
+                    let badgeClass = "bg-green-900 bg-opacity-30 text-emerald-400 border-green-700";
+                    if (engine.status === "Needs Maintenance") badgeClass = "bg-yellow-900 bg-opacity-30 text-amber-400 border-yellow-700";
+                    if (engine.status === "Under Repair") badgeClass = "bg-red-900 bg-opacity-30 text-red-400 border-red-700";
+
+                    let actionButtons = `
+                        <button onclick="window.openMaintenanceModal('${engine.serial}')" title="Record Service" class="text-xs bg-green-900 bg-opacity-30 hover:bg-green-800 text-emerald-400 border border-green-700 px-3 py-1.5 rounded-lg transition-all font-medium">
+                            + Service Log
+                        </button>
+                    `;
+
+                    if (currentUserRole === "Admin") {
+                        actionButtons += `
+                            <button onclick="window.openEngineModal('${key}')" title="Edit Engine" class="text-xs bg-blue-900 bg-opacity-30 hover:bg-blue-800 text-blue-400 border border-blue-700 px-2.5 py-1.5 rounded-lg transition-all ml-1">
+                                <i class="fa-solid fa-pen"></i>
+                            </button>
+                            <button onclick="window.deleteEngine('${key}')" title="Delete Engine" class="text-xs bg-red-900 bg-opacity-30 hover:bg-red-800 text-red-400 border border-red-700 px-2.5 py-1.5 rounded-lg transition-all ml-1">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        `;
+                    }
+
+                    const tr = document.createElement("tr");
+                    tr.className = "hover:bg-slate-900 transition-colors";
+                    tr.innerHTML = `
+                        <td class="py-3.5 px-4 font-mono font-medium text-blue-400">${engine.serial || ''}</td>
+                        <td class="py-3.5 px-4 font-medium text-white">${engine.model || ''}</td>
+                        <td class="py-3.5 px-4">${engine.owner || ''}</td>
+                        <td class="py-3.5 px-4">
+                            <span class="inline-block px-2.5 py-1 text-xs font-semibold rounded-md border ${badgeClass}">
+                                ${engine.status || ''}
+                            </span>
+                        </td>
+                        <td class="py-3.5 px-4 text-xs font-mono text-slate-400">${engine.nextService || ''}</td>
+                        <td class="py-3.5 px-4 text-right no-print">${actionButtons}</td>
+                    `;
+                    engineTbody.appendChild(tr);
+                }
+            });
+
+            document.getElementById("record-count").textContent = `${count} Items`;
+
+            if (count === 0) {
+                engineTbody.innerHTML = `<tr><td colspan="6" class="text-center py-8 text-slate-500">No matching engine records found.</td></tr>`;
+            }
+
+            const mainTbody = document.getElementById("maintenance-table-body");
+            mainTbody.innerHTML = "";
+
+            const maintenanceKeys = Object.keys(maintenanceData).reverse();
+
+            maintenanceKeys.forEach((key) => {
+                const m = maintenanceData[key];
+                const tr = document.createElement("tr");
+                tr.className = "hover:bg-slate-900 transition-colors";
+                tr.innerHTML = `
+                    <td class="py-3.5 px-4 text-xs font-mono text-slate-400">${m.date || ''}</td>
+                    <td class="py-3.5 px-4 font-mono text-xs text-blue-400">${m.serial || ''}</td>
+                    <td class="py-3.5 px-4 font-medium text-white">${m.type || ''}</td>
+                    <td class="py-3.5 px-4 text-slate-300 text-xs">${m.details || ''}</td>
+                    <td class="py-3.5 px-4 text-xs text-slate-400"><span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">${m.loggedBy || 'Staff'}</span></td>
+                `;
+                mainTbody.appendChild(tr);
+            });
+
+            if (maintenanceKeys.length === 0) {
+                mainTbody.innerHTML = `<tr><td colspan="5" class="text-center py-8 text-slate-500">No service history recorded yet.</td></tr>`;
+            }
+        }
+
+        window.openEngineModal = function(key = null) {
+            const modal = document.getElementById("engine-modal");
+            const title = document.getElementById("engine-modal-title");
+
+            if (key && enginesData[key]) {
+                title.innerHTML = '<i class="fa-solid fa-pen-to-square text-blue-400"></i> Edit Engine Record';
+                const e = enginesData[key];
+                document.getElementById("engine-id").value = key;
+                document.getElementById("modal-serial").value = e.serial || '';
+                document.getElementById("modal-model").value = e.model || '';
+                document.getElementById("modal-owner").value = e.owner || '';
+                document.getElementById("modal-status").value = e.status || 'Good';
+                document.getElementById("modal-date").value = e.nextService || '';
+            } else {
+                title.innerHTML = '<i class="fa-solid fa-wrench text-blue-400"></i> Add Engine Record';
+                document.getElementById("engine-form").reset();
+                document.getElementById("engine-id").value = "";
+            }
+
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        };
+
+        window.closeEngineModal = function() {
+            const modal = document.getElementById("engine-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        };
+
+        document.getElementById("engine-form").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const key = document.getElementById("engine-id").value;
+            const data = {
+                serial: document.getElementById("modal-serial").value,
+                model: document.getElementById("modal-model").value,
+                owner: document.getElementById("modal-owner").value,
+                status: document.getElementById("modal-status").value,
+                nextService: document.getElementById("modal-date").value
+            };
+
+            if (isFirebaseActive) {
+                if (key) {
+                    set(ref(db, `engines/${key}`), data);
+                } else {
+                    push(ref(db, 'engines'), data);
+                }
+            } else {
+                const targetKey = key || 'local-' + Date.now();
+                enginesData[targetKey] = data;
+                localStorage.setItem('syntax_engines', JSON.stringify(enginesData));
+                renderApp();
+            }
+
+            closeEngineModal();
+        });
+
+        window.deleteEngine = function(key) {
+            if (confirm("Are you sure you want to delete this engine record?")) {
+                if (isFirebaseActive) {
+                    remove(ref(db, `engines/${key}`));
+                } else {
+                    delete enginesData[key];
+                    localStorage.setItem('syntax_engines', JSON.stringify(enginesData));
+                    renderApp();
+                }
+            }
+        };
+
+        window.openMaintenanceModal = function(serial) {
+            document.getElementById("m-serial").value = serial;
+            document.getElementById("m-details").value = "";
+            const modal = document.getElementById("maintenance-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        };
+
+        window.closeMaintenanceModal = function() {
+            const modal = document.getElementById("maintenance-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        };
+
+        document.getElementById("maintenance-form").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const data = {
+                date: new Date().toISOString().split("T")[0],
+                serial: document.getElementById("m-serial").value,
+                type: document.getElementById("m-type").value,
+                details: document.getElementById("m-details").value,
+                loggedBy: currentUserRole
+            };
+
+            if (isFirebaseActive) {
+                push(ref(db, 'maintenance_records'), data);
+            } else {
+                const targetKey = 'm-' + Date.now();
+                maintenanceData[targetKey] = data;
+                localStorage.setItem('syntax_maintenance', JSON.stringify(maintenanceData));
+                renderApp();
+            }
+
+            closeMaintenanceModal();
+        });
+
+        window.handleLogout = function() {
+            const logoutModal = document.createElement("div");
+            logoutModal.className = "fixed inset-0 bg-slate-950 bg-opacity-80 flex items-center justify-center z-50 p-4";
+            logoutModal.innerHTML = `
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 w-full max-w-sm text-center text-white shadow-2xl space-y-4">
+                    <div class="w-12 h-12 bg-blue-900 bg-opacity-30 text-blue-400 rounded-full flex items-center justify-center mx-auto text-xl">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+                    <h3 class="font-bold text-lg">Role Session Ended</h3>
+                    <p class="text-xs text-slate-400">Select your role from the selector dropdown to switch access levels.</p>
+                    <button onclick="this.parentElement.parentElement.remove()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-semibold py-2 rounded-xl text-xs">OK</button>
+                </div>
+            `;
+            document.body.appendChild(logoutModal);
+        };
+
+        window.handleContactSubmit = function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById("contact-submit-btn");
+            const originalBtnContent = submitBtn.innerHTML;
+            
+            const nameInput = document.getElementById("contact-name");
+            const emailInput = document.getElementById("contact-email");
+            const messageInput = document.getElementById("contact-message");
+
+            const contactData = {
+                name: nameInput.value.trim(),
+                email: emailInput.value.trim(),
+                message: messageInput.value.trim(),
+                timestamp: new Date().toISOString(),
+                createdAt: Date.now()
+            };
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Sending...';
+
+            const showNotification = (title, text, isSuccess = true) => {
+                const modal = document.createElement("div");
+                modal.className = "fixed inset-0 bg-slate-950 bg-opacity-80 flex items-center justify-center z-50 p-4";
+                modal.innerHTML = `
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 w-full max-w-sm text-center text-white shadow-2xl space-y-4">
+                        <div class="w-12 h-12 ${isSuccess ? 'bg-green-900 bg-opacity-30 text-emerald-400' : 'bg-yellow-900 bg-opacity-30 text-amber-400'} rounded-full flex items-center justify-center mx-auto text-xl">
+                            <i class="fa-solid ${isSuccess ? 'fa-check' : 'fa-triangle-exclamation'}"></i>
+                        </div>
+                        <h3 class="font-bold text-lg">${title}</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">${text}</p>
+                        <button onclick="this.parentElement.parentElement.remove()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-semibold py-2 rounded-xl text-xs transition-all">
+                            Close
+                        </button>
+                    </div>
+                `;
+                document.body.appendChild(modal);
+            };
+
+            if (isFirebaseActive) {
+                push(ref(db, 'contacts'), contactData)
+                    .then(() => {
+                        showNotification("Message Sent!", "Thank you for reaching out! Your message has been saved to Firebase Realtime Database.");
+                        e.target.reset();
+                    })
+                    .catch((error) => {
+                        console.error("Firebase push error:", error);
+                        showNotification("Firebase Sync Error", "Could not submit directly to server. Saved locally instead.", false);
+                        
+                        let localContacts = JSON.parse(localStorage.getItem('syntax_contacts')) || [];
+                        localContacts.push(contactData);
+                        localStorage.setItem('syntax_contacts', JSON.stringify(localContacts));
+                        e.target.reset();
+                    })
+                    .finally(() => {
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = originalBtnContent;
+                    });
+            } else {
+                let localContacts = JSON.parse(localStorage.getItem('syntax_contacts')) || [];
+                localContacts.push(contactData);
+                localStorage.setItem('syntax_contacts', JSON.stringify(localContacts));
+
+                showNotification("Message Saved (Local)", "Database connection is offline. Your message was recorded in local storage.");
+                e.target.reset();
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnContent;
+            }
+        };
+    </script>
+</body>
+</html>
